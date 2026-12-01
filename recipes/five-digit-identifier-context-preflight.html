@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="de" data-bs-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fünfstellige Kennungen mit JavaScript nach Kontext prüfen</title>
+<meta name="description" content="Ein lokaler JavaScript-Preflight verhindert, dass jede fünfstellige Kennung automatisch als Postleitzahl behandelt wird.">
+<link rel="canonical" href="https://energy.js.org/recipes/five-digit-identifier-context-preflight.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Fünfstellige Kennungen mit JavaScript nach Kontext prüfen">
+<meta property="og:description" content="Ziffernlänge allein reicht nicht: Ein synthetischer Dry-Run trennt Postkontext, Fachkennung und unklare Werte.">
+<meta property="og:url" content="https://energy.js.org/recipes/five-digit-identifier-context-preflight.html">
+<meta property="og:image" content="https://energy.js.org/assets/img/Icon%20SD_512.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/img/Icon%20SD_32.png">
+<link rel="stylesheet" href="/assets/css/energy-practice.css">
+<script defer data-domain="energy.js.org" src="https://stats.corrently.cloud/js/script.js"></script>
+<script defer src="/assets/js/web-to-dialogue.js"></script>
+</head>
+<body><nav class="nav"><div class="wrap"><a class="brand" href="/">energy.js.org</a><div class="links"><a href="/recipes/">Rezepte</a><a href="/examples/">Beispiele</a><a href="/mako-notes/">MaKo-Notizen</a><a href="/cet/">CET</a><a href="/lens/">CernionLENS</a><a href="/willi-mako/">Willi-Mako</a><a href="/stack/">Stack</a><a href="/contact/">Kontakt</a></div></div></nav><main><section class="section"><div class="wrap"><div class="crumbs"><a href="/recipes/">Rezepte</a> / Fünfstellige Kennungen</div><h1>Fünfstellige Kennungen mit JavaScript nach Kontext prüfen</h1><p class="lead">Fünf Ziffern sind zunächst nur fünf Ziffern. Erst ein Label wie <code>PLZ</code>, ein erkennbarer Ortsbezug oder ein ausdrücklich als Standortwert markiertes Feld macht daraus einen Kandidaten für die weitere Ortsprüfung.</p><div class="grid"><article class="card"><h3>Suchintention</h3><p><strong>fünfstellige Kennung Postleitzahl JavaScript</strong>: Wie verhindere ich, dass Fachkennungen oder Vorgangsnummern fälschlich als Ortsangabe behandelt werden?</p></article><article class="card"><h3>Praktische Nutzenfrage</h3><p>Kann ein Parser zwischen Postkontext, Fachkennung und einem unklaren fünfstelligen Wert unterscheiden, bevor eine Orts- oder Registerabfrage vorbereitet wird?</p></article><article class="card"><h3>Prüfgrenze</h3><p>Das Script erkennt nur sprachliche Kontextsignale in synthetischen Beispielen. Es prüft weder ein Postleitzahlenregister noch Adressen, Orte, Marktrollen oder die fachliche Gültigkeit einer Kennung.</p></article></div><h2>Lokaler Dry-Run</h2><div class="code"><pre>node examples/five-digit-identifier-context-preflight.js</pre></div><p>Das Beispiel prüft:</p><ul class="list"><li><code>PLZ</code> oder <code>Postleitzahl</code> direkt vor dem Wert,</li><li>einen benannten Ort im selben synthetischen Text,</li><li>ein ausdrücklich als Standortwert markiertes Feld,</li><li>Fachlabels wie <code>Prüfidentifikator</code>, <code>Vorgang</code> oder <code>Referenz</code>,</li><li>einen sicheren Reststatus für fünfstellige Werte ohne ausreichenden Kontext.</li></ul><h2>Erwartetes Ergebnis</h2><div class="code"><pre>{
+  "contextContractValid": true,
+  "sampleCount": 6,
+  "counts": {
+    "domain-identifier": 1,
+    "generic-identifier": 1,
+    "postal-context-candidate": 3,
+    "ambiguous-five-digit-value": 1
+  },
+  "findings": []
+}</pre></div><h2>Kontext vor Folgeschritt</h2><ol class="list"><li>Fünfstellige Werte zunächst neutral extrahieren.</li><li>Post-, Orts- und Feldkontext getrennt dokumentieren.</li><li>Explizite Fachlabels höher gewichten als die reine Ziffernform.</li><li>Unklare Werte nicht automatisch als Standort weiterreichen.</li><li>Eine echte Ortsprüfung erst mit einer geeigneten, aktuellen Referenzquelle durchführen.</li></ol><p class="note warn">Ein erkannter Postkontext bestätigt keine gültige oder vergebene Postleitzahl. Umgekehrt beweist ein Fachlabel nicht, dass die Kennung fachlich richtig ist. Das Rezept reduziert lediglich eine Formverwechslung vor nachgelagerten Prüfungen.</p><p><a class="btn" href="/examples/five-digit-identifier-context-preflight.js">Beispielskript öffnen</a> <a class="btn" href="/recipes/mako-deadline-data-quality-triage.html">MaKo-Datenqualität getrennt prüfen</a></p><h2>Public-safe Evidenz</h2><p>Der öffentliche CET-Commit <a href="https://github.com/energychain/cernion-energy-tools/commit/45e7e1ca9b3db64304c17cbea28aef100a9f735c">„a five-digit identifier is no postal code without postal context“</a> dokumentiert den technischen Auslöser: Eine fünfstellige Fachkennung wurde ohne ausreichenden Postkontext als Ortsangabe gelesen. Dieses Rezept abstrahiert die Lehre in einen lokalen Kontextvertrag mit ausschließlich synthetischen Beispielen.</p><p>Wenn das Muster für einen kontrollierten technischen Review eingeordnet werden soll, ist <a href="/contact/">Felix Mertens</a> der dezente Kontaktweg.</p></div></section></main><footer class="footer"><div class="wrap">Open Source · JavaScript · Energiewirtschaft · gepflegt von STROMDAO. Praxisbeispiele verwenden synthetische Daten und ersetzen keine rechtliche Prüfung.</div></footer></body></html>
