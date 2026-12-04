@@ -21,6 +21,7 @@ Examples must use synthetic data. Do not publish customer data, secrets, private
 
 ```bash
 npm run validate
+node examples/cet-error-envelope-preflight.js
 node examples/five-digit-identifier-context-preflight.js
 node examples/eog-clarification-plan-preflight.js
 node examples/vdmi-role-proposal-preflight.js

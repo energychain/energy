@@ -1,6 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
+    <loc>https://energy.js.org/recipes/cet-error-envelope-preflight.html</loc>
+    <lastmod>2026-12-04</lastmod>
+  </url>
+  <url>
+    <loc>https://energy.js.org/examples/cet-error-envelope-preflight.js</loc>
+    <lastmod>2026-12-04</lastmod>
+  </url>
+  <url>
     <loc>https://energy.js.org/recipes/five-digit-identifier-context-preflight.html</loc>
     <lastmod>2026-12-01</lastmod>
   </url>

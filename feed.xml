@@ -3,8 +3,15 @@
   <title>energy.js.org Praxisnotizen</title>
   <link href="https://energy.js.org/feed.xml" rel="self" />
   <link href="https://energy.js.org/" />
-  <updated>2026-12-01T10:00:00+01:00</updated>
+  <updated>2026-12-04T10:00:00+01:00</updated>
   <id>https://energy.js.org/</id>
+  <entry>
+    <title>API-Fehler mit Referenz und nächstem Schritt prüfen</title>
+    <link href="https://energy.js.org/recipes/cet-error-envelope-preflight.html" />
+    <id>https://energy.js.org/recipes/cet-error-envelope-preflight.html</id>
+    <updated>2026-12-04T10:00:00+01:00</updated>
+    <summary>Ein public-safe JavaScript-Beispiel prüft synthetische Fehler auf Referenz, Phase, Klasse, Zeit, sicheren nächsten Schritt und inhaltsarme Logmetadaten.</summary>
+  </entry>
   <entry>
     <title>Fünfstellige Kennungen mit JavaScript nach Kontext prüfen</title>
     <link href="https://energy.js.org/recipes/five-digit-identifier-context-preflight.html" />

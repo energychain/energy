@@ -3,6 +3,8 @@
 energy.js.org ist eine statische Praxisbibliothek für Energie-JavaScript, Marktkommunikation, EDIFACT, Cernion Energy Tools, CernionLENS und Willi-Mako.
 
 ## Wichtigste Einstiege
+- https://energy.js.org/recipes/cet-error-envelope-preflight.html — sichtbare API-Fehler auf Referenz, Phase, Klasse, Zeit und sicheren nächsten Schritt prüfen
+- https://energy.js.org/examples/cet-error-envelope-preflight.js — lokaler synthetischer Fehler-Envelope-Test ohne API-Aufruf oder Request-Inhalte
 - https://energy.js.org/recipes/five-digit-identifier-context-preflight.html — fünfstellige Kennungen erst mit Post-, Orts- oder Feldkontext als Ortskandidaten behandeln
 - https://energy.js.org/examples/five-digit-identifier-context-preflight.js — lokaler synthetischer Kontexttest ohne Ortsregister, Adressprüfung oder Fachvalidierung
 - https://energy.js.org/recipes/eog-clarification-plan-preflight.html — EOG-Klärpunkte als versionierten Projektplan vorprüfen
