@@ -71,5 +71,8 @@ energy.js.org ist eine statische Praxisbibliothek für Energie-JavaScript, Markt
 - https://energy.js.org/willi-mako/ — Willi-Mako Script- und Frage-Muster
 - https://energy.js.org/contact/ — dezenter Kontaktweg zu Felix Mertens
 
+- https://energy.js.org/recipes/merge-refusal-reason-preflight.html — Grundcode-Pflicht bei Trennung und Zusammenführungsbasis bei synthetischen Fallpaaren
+- https://energy.js.org/examples/merge-refusal-reason-preflight.js — lokaler Grundcode-/Zusammenführungsbasis-Check ohne externe API
+
 ## Grenzen
 Die Inhalte sind praktische technische Orientierung. Sie enthalten keine Rechtsberatung, keine Preis- oder Vertragszusagen und keine echten Kundendaten.

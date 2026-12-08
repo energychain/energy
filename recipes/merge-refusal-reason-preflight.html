@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="de" data-bs-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nicht zusammengeführte Datensätze mit Grund protokollieren</title>
+<meta name="description" content="Ein lokaler JavaScript-Preflight prüft, ob jede Zusammenführungs- oder Trennentscheidung zwischen synthetischen Fällen einen nachvollziehbaren Grundcode trägt.">
+<link rel="canonical" href="https://energy.js.org/recipes/merge-refusal-reason-preflight.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Nicht zusammengeführte Datensätze mit Grund protokollieren">
+<meta property="og:description" content="Eine Trennung ohne Grund ist später nicht mehr nachvollziehbar. Ein lokales Script prüft Grundcode und Zusammenführungsbasis vor der Übernahme.">
+<meta property="og:url" content="https://energy.js.org/recipes/merge-refusal-reason-preflight.html">
+<meta property="og:image" content="https://energy.js.org/assets/img/Icon%20SD_512.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/img/Icon%20SD_32.png">
+<link rel="stylesheet" href="/assets/css/energy-practice.css">
+<script defer data-domain="energy.js.org" src="https://stats.corrently.cloud/js/script.js"></script>
+<script defer src="/assets/js/web-to-dialogue.js"></script>
+</head>
+<body><nav class="nav"><div class="wrap"><a class="brand" href="/">energy.js.org</a><div class="links"><a href="/recipes/">Rezepte</a><a href="/examples/">Beispiele</a><a href="/mako-notes/">MaKo-Notizen</a><a href="/cet/">CET</a><a href="/lens/">CernionLENS</a><a href="/willi-mako/">Willi-Mako</a><a href="/stack/">Stack</a><a href="/contact/">Kontakt</a></div></div></nav><main><section class="section"><div class="wrap"><div class="crumbs"><a href="/recipes/">Rezepte</a> / Zusammenführungsgrund</div><h1>Nicht zusammengeführte Datensätze mit Grund protokollieren</h1><p class="lead">Zwei ähnliche Fälle zusammenzuführen oder getrennt zu halten ist eine Entscheidung mit Folgen. Ohne Grundcode ist später nicht mehr nachvollziehbar, warum ein Paar zusammengeführt oder bewusst getrennt blieb. Ein lokales Script prüft diesen Formvertrag an synthetischen Fallpaaren.</p><div class="grid"><article class="card"><h3>Suchintention</h3><p><strong>Datensätze nicht zusammenführen Grund JavaScript</strong>: Welche Mindestfelder braucht eine Zusammenführungs- oder Trennentscheidung, damit sie später nachvollziehbar bleibt?</p></article><article class="card"><h3>Praktische Nutzenfrage</h3><p>Trägt jede Trennentscheidung einen gültigen Grundcode und jede Zusammenführung eine erkennbare Basis, bevor der Status in ein Folgesystem übernommen wird?</p></article><article class="card"><h3>Prüfgrenze</h3><p>Das Script validiert nur einen lokalen Formvertrag an synthetischen Paaren. Es bewertet keine echte Fachähnlichkeit und ersetzt keine Identitäts-, Datenschutz- oder Auditprüfung.</p></article></div><h2>Lokaler Dry-Run</h2><div class="code"><pre>node examples/merge-refusal-reason-preflight.js</pre></div><p>Das Beispiel prüft fünf synthetische Fallpaare auf:</p><ul class="list"><li>eine Entscheidung aus <code>merge_confirmed</code> oder <code>stay_separate</code>,</li><li>einen gültigen Grundcode bei jeder Trennung,</li><li>eine erkennbare Basis (Text oder Code) bei jeder Zusammenführung,</li><li>Ausschluss einer Selbst-Zusammenführung desselben Falls.</li></ul><div class="code"><pre>{
+  "pairRegisterContractValid": false,
+  "pairCount": 5,
+  "decisions": { "merge_confirmed": 2, "stay_separate": 3 },
+  "findings": [
+    { "level": "error", "code": "MISSING_REASON_CODE", "note": "PAIR-SYN-4: Trennung ohne Grundcode ist nicht nachvollziehbar." }
+  ],
+  "networkCalls": 0
+}</pre></div><h2>Von der Ähnlichkeit zur geprüften Trennung</h2><ol class="list"><li>Ähnlichkeitswert ermitteln, aber nie allein als Zusammenführungsgrund ausgeben.</li><li>Bei Trennung einen Grundcode aus einer bekannten, begrenzten Liste erzwingen.</li><li>Bei Zusammenführung Text oder Code als Basis verlangen, nicht nur den Ähnlichkeitswert.</li><li>Eine Zusammenführung eines Falls mit sich selbst als Formfehler ausschließen.</li><li>Grundcode und Basis zusammen mit Paar-ID im Audit- oder Reviewpfad führen.</li></ol><p class="note warn">Ein Grundcode beweist weder die fachliche Richtigkeit der Entscheidung noch eine abgeschlossene Prüfung. Er macht nur sichtbar, dass eine Entscheidung begründet und nicht stillschweigend getroffen wurde.</p><p><a class="btn" href="/examples/merge-refusal-reason-preflight.js">Beispielskript öffnen</a> <a class="btn" href="/recipes/evidence-dossier-status.html">Evidence-Dossier ansehen</a></p><h2>Public-safe Evidenz</h2><p>Der öffentliche CET-Commit <a href="https://github.com/energychain/cernion-energy-tools/commit/8c005c8e0bcf5cf2fbfb54cafc92bb051a16ae72">„merge and separation of cases state their reason“</a> verlangt für bestätigte Zusammenführungen und Trennungen jeweils einen Grund im Audit-Eintrag. Das Rezept abstrahiert daraus einen lokalen, synthetischen Formtest ohne API-Aufruf und ohne Übernahme von Fallinhalten.</p><p>Wenn das Muster für einen kontrollierten technischen Review eingeordnet werden soll, ist <a href="/contact/">Felix Mertens</a> der dezente Kontaktweg.</p></div></section></main><footer class="footer"><div class="wrap">Open Source · JavaScript · Energiewirtschaft · gepflegt von STROMDAO. Praxisbeispiele verwenden synthetische Daten und ersetzen keine rechtliche Prüfung.</div></footer></body></html>
