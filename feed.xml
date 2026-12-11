@@ -3,8 +3,15 @@
   <title>energy.js.org Praxisnotizen</title>
   <link href="https://energy.js.org/feed.xml" rel="self" />
   <link href="https://energy.js.org/" />
-  <updated>2026-12-08T10:00:00+01:00</updated>
+  <updated>2026-12-11T10:00:00+01:00</updated>
   <id>https://energy.js.org/</id>
+  <entry>
+    <title>Unbelegte Folgen in KI-Antworten mit JavaScript prüfen</title>
+    <link href="https://energy.js.org/recipes/unbacked-consequence-preflight.html" />
+    <id>https://energy.js.org/recipes/unbacked-consequence-preflight.html</id>
+    <updated>2026-12-11T10:00:00+01:00</updated>
+    <summary>Ein public-safe JavaScript-Beispiel trennt belegte Beobachtungen, Hypothesen und neutrale Prüffragen von unbelegten folgenreichen Tatsachenbehauptungen.</summary>
+  </entry>
   <entry>
     <title>Nicht zusammengeführte Datensätze mit Grund protokollieren</title>
     <link href="https://energy.js.org/recipes/merge-refusal-reason-preflight.html" />
