@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="de" data-bs-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mehrteilige KI-Fragen mit JavaScript vollständig prüfen</title>
+<meta name="description" content="Ein lokaler JavaScript-Preflight prüft, ob jede ausdrücklich gelistete Teilfrage einen eigenen, nicht leeren Antwortabschnitt erhält.">
+<link rel="canonical" href="https://energy.js.org/recipes/listed-subquestion-coverage-preflight.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Mehrteilige KI-Fragen mit JavaScript vollständig prüfen">
+<meta property="og:description" content="Synthetische Fragen und Antwortabschnitte lokal auf eindeutige Eins-zu-eins-Abdeckung kontrollieren.">
+<meta property="og:url" content="https://energy.js.org/recipes/listed-subquestion-coverage-preflight.html">
+<meta property="og:image" content="https://energy.js.org/assets/img/Icon%20SD_512.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/img/Icon%20SD_32.png">
+<link rel="stylesheet" href="/assets/css/energy-practice.css">
+<script defer data-domain="energy.js.org" src="https://stats.corrently.cloud/js/script.js"></script>
+<script defer src="/assets/js/web-to-dialogue.js"></script>
+</head>
+<body><nav class="nav"><div class="wrap"><a class="brand" href="/">energy.js.org</a><div class="links"><a href="/recipes/">Rezepte</a><a href="/examples/">Beispiele</a><a href="/mako-notes/">MaKo-Notizen</a><a href="/cet/">CET</a><a href="/lens/">CernionLENS</a><a href="/willi-mako/">Willi-Mako</a><a href="/stack/">Stack</a><a href="/contact/">Kontakt</a></div></div></nav><main><section class="section"><div class="wrap"><div class="crumbs"><a href="/recipes/">Rezepte</a> / Teilfragen-Abdeckung</div><h1>Mehrteilige KI-Fragen mit JavaScript vollständig prüfen</h1><p class="lead">Eine Antwort kann flüssig klingen und trotzdem eine ausdrücklich gestellte Teilfrage auslassen oder mehrere Fragen in einem vagen Sammelabschnitt verstecken. Ein lokaler Formtest ordnet deshalb jede gelistete Frage genau einem eigenen Antwortabschnitt zu.</p><div class="grid"><article class="card"><h3>Suchintention</h3><p><strong>KI Antwort Teilfragen vollständig prüfen JavaScript</strong>: Wie lässt sich kontrollieren, ob jede nummerierte Teilfrage einen eigenen Antwortabschnitt erhält?</p></article><article class="card"><h3>Praktische Nutzenfrage</h3><p>Kann ein Review sofort sehen, welche Teilfrage eigenständig beantwortet wurde, welche nur in einem Sammelabschnitt steckt und welche ganz fehlt?</p></article><article class="card"><h3>Prüfgrenze</h3><p>Das Script kontrolliert Zuordnung, Eindeutigkeit und nicht leere Abschnitte. Es bewertet weder fachliche Richtigkeit noch Quellenqualität oder Angemessenheit der Antwort.</p></article></div><h2>Lokaler Dry-Run</h2><div class="code"><pre>node examples/listed-subquestion-coverage-preflight.js</pre></div><p>Das Beispiel führt vier synthetische Teilfragen und zwei Antwortabschnitte durch einen Formtest:</p><ul class="list"><li>jede Frage besitzt eine stabile Kennung,</li><li>jeder Antwortabschnitt verweist auf genau eine bekannte Frage,</li><li>leere Abschnitte werden als Formfehler sichtbar,</li><li>fehlende oder doppelt abgedeckte Fragen erhalten eigene Findings,</li><li>ein gemeinsamer Abschnitt für mehrere Fragen gilt nicht als unabhängige Abdeckung.</li></ul><h2>Beispielausgabe</h2><div class="code"><pre>{
+  "questionCount": 4,
+  "answerSectionCount": 2,
+  "independentlyCoveredQuestionIds": ["Q-SYN-1"],
+  "missingQuestionIds": ["Q-SYN-4"],
+  "findings": [
+    { "code": "SECTION_NOT_ONE_TO_ONE", "sectionId": "A-SYN-2" },
+    { "code": "MISSING_QUESTION_SECTION", "questionId": "Q-SYN-4" }
+  ],
+  "subquestionCoverageContractValid": false,
+  "networkCalls": 0
+}</pre></div><h2>Frage für Frage statt Sammelantwort</h2><ol class="list"><li>Ausdrücklich gestellte Teilfragen vor dem Schreiben mit stabilen IDs erfassen.</li><li>Für jede ID einen eigenen Abschnitt mit verständlicher Überschrift vorsehen.</li><li>Eine noch nicht beantwortbare Frage nicht verschweigen, sondern den fehlenden Stand sichtbar benennen.</li><li>Sammelabschnitte aufteilen, wenn mehrere Fragen unterschiedliche Aussagen oder Grenzen brauchen.</li><li>Nach dem Formtest Inhalt, Evidenz und Schlussfolgerungen separat prüfen.</li></ol><p class="note warn">Vollständige Form ist kein Wahrheitsbeweis. Ein eigener Abschnitt kann fachlich falsch, unbelegt oder unangemessen sein; der Preflight verhindert nur, dass ausdrücklich gelistete Fragen im vereinbarten Antwortformat unbemerkt verschwinden.</p><p><a class="btn" href="/examples/listed-subquestion-coverage-preflight.js">Beispielskript öffnen</a> <a class="btn" href="/recipes/ordered-deliverable-preflight.html">Lieferobjekt-Struktur prüfen</a></p><h2>Public-safe Evidenz</h2><p>Die öffentlichen CET-Commits <a href="https://github.com/energychain/cernion-energy-tools/commit/030dd056beb793195a5cac2323d8125d1755d8aa">„a missing sub-question gets its own section after the review“</a> und <a href="https://github.com/energychain/cernion-energy-tools/commit/7e88e1427e5d2c1988295cebb9d059b49ba114b3">„compact frame along the person's own questions“</a> behandeln fehlende Teilfragen und eine kompakte Struktur entlang der tatsächlich gestellten Fragen. Das Rezept abstrahiert daraus einen rein lokalen Eins-zu-eins-Formvertrag mit vollständig synthetischen Inhalten.</p><p>Wenn das Muster für einen kontrollierten technischen Review eingeordnet werden soll, ist <a href="/contact/">Felix Mertens</a> der dezente Kontaktweg.</p></div></section></main><footer class="footer"><div class="wrap">Open Source · JavaScript · Energiewirtschaft · gepflegt von STROMDAO. Praxisbeispiele verwenden synthetische Daten und ersetzen keine rechtliche Prüfung.</div></footer></body></html>

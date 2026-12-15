@@ -3,6 +3,8 @@
 energy.js.org ist eine statische Praxisbibliothek für Energie-JavaScript, Marktkommunikation, EDIFACT, Cernion Energy Tools, CernionLENS und Willi-Mako.
 
 ## Wichtigste Einstiege
+- https://energy.js.org/recipes/listed-subquestion-coverage-preflight.html — ausdrücklich gelistete Teilfragen auf eigene, eindeutige und nicht leere Antwortabschnitte prüfen
+- https://energy.js.org/examples/listed-subquestion-coverage-preflight.js — lokaler synthetischer Eins-zu-eins-Coverage-Test ohne Fach- oder Quellenbewertung
 - https://energy.js.org/recipes/unbacked-consequence-preflight.html — unbelegte rechtliche, finanzielle, regulatorische, prüferische oder organisatorische Folgen vor einem Entwurf als Formvertrag prüfen
 - https://energy.js.org/examples/unbacked-consequence-preflight.js — lokaler synthetischer Evidenz-/Hypothesen-/Prüffragen-Check ohne Rechts- oder Fachbewertung
 - https://energy.js.org/recipes/cet-error-envelope-preflight.html — sichtbare API-Fehler auf Referenz, Phase, Klasse, Zeit und sicheren nächsten Schritt prüfen
