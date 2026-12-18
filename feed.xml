@@ -3,8 +3,15 @@
   <title>energy.js.org Praxisnotizen</title>
   <link href="https://energy.js.org/feed.xml" rel="self" />
   <link href="https://energy.js.org/" />
-  <updated>2026-12-15T10:00:00+01:00</updated>
+  <updated>2026-12-18T10:00:00+01:00</updated>
   <id>https://energy.js.org/</id>
+  <entry>
+    <title>KI-Verarbeitungsschritte mit JavaScript nachvollziehbar prüfen</title>
+    <link href="https://energy.js.org/recipes/processing-trace-method-class-preflight.html" />
+    <id>https://energy.js.org/recipes/processing-trace-method-class-preflight.html</id>
+    <updated>2026-12-18T10:00:00+01:00</updated>
+    <summary>Ein public-safe JavaScript-Beispiel prüft synthetische Verarbeitungsschritte auf Reihenfolge, Methodenklasse und sichtbare Modellaufruf-Metadaten.</summary>
+  </entry>
   <entry>
     <title>Mehrteilige KI-Fragen mit JavaScript vollständig prüfen</title>
     <link href="https://energy.js.org/recipes/listed-subquestion-coverage-preflight.html" />
