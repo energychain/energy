@@ -3,6 +3,8 @@
 energy.js.org ist eine statische Praxisbibliothek für Energie-JavaScript, Marktkommunikation, EDIFACT, Cernion Energy Tools, CernionLENS und Willi-Mako.
 
 ## Wichtigste Einstiege
+- https://energy.js.org/recipes/provider-error-class-contract-preflight.html — Provider-Negativfälle auf Status, Fehlerklasse, sichtbare Handlung, Retry-Regel und technische Detaillecks prüfen
+- https://energy.js.org/examples/provider-error-class-contract-preflight.js — lokaler synthetischer Fehlerklassenvertrag ohne Netzwerk, Zugangsdaten oder Betriebsdetails
 - https://energy.js.org/recipes/eog-variant-clarification-preflight.html — synthetische EOG-Varianten in priorisierte Klärfragen übersetzen
 - https://energy.js.org/examples/eog-variant-clarification-preflight.js — lokaler Varianten-Preflight ohne reale Investitions-, Preis- oder Regulierungsentscheidung
 - https://energy.js.org/recipes/processing-trace-method-class-preflight.html — KI-Verarbeitungsschritte auf Reihenfolge, Methodenklasse und Modellaufruf-Metadaten prüfen
