@@ -3,6 +3,8 @@
 energy.js.org ist eine statische Praxisbibliothek für Energie-JavaScript, Marktkommunikation, EDIFACT, Cernion Energy Tools, CernionLENS und Willi-Mako.
 
 ## Wichtigste Einstiege
+- https://energy.js.org/recipes/cross-case-consent-preflight.html — Erst fragen, dann lesen: Nachrichten aus anderen Gesprächen
+- https://energy.js.org/examples/cross-case-consent-preflight.js — synthetische Ereignisfolgen ohne Nachrichtendaten
 - https://energy.js.org/recipes/mentioned-as-read-provenance-preflight.html — nur erwähnte Dokumente nicht als gelesene Quelle zitieren, Evidenz von Erwähnung trennen
 - https://energy.js.org/examples/mentioned-as-read-provenance-preflight.js — lokaler synthetischer Provenienzvertrag ohne reale Dokumente oder Personenbezug
 - https://energy.js.org/recipes/provider-error-class-contract-preflight.html — Provider-Negativfälle auf Status, Fehlerklasse, sichtbare Handlung, Retry-Regel und technische Detaillecks prüfen

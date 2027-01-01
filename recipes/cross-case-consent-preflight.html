@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="de" data-bs-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Erst fragen, dann lesen: Nachrichten aus anderen Gesprächen – JavaScript-Preflight</title>
+<meta name="description" content="Sieben lokale JavaScript-Tests zeigen, wie sich ein verfrühter Lesezugriff, ein übergangenes Nein und ein fehlender Protokolleintrag erkennen lassen.">
+<link rel="canonical" href="https://energy.js.org/recipes/cross-case-consent-preflight.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Erst fragen, dann lesen: Nachrichten aus anderen Gesprächen – JavaScript-Preflight">
+<meta property="og:description" content="Sieben lokale JavaScript-Tests zeigen, wie sich ein verfrühter Lesezugriff, ein übergangenes Nein und ein fehlender Protokolleintrag erkennen lassen.">
+<meta property="og:url" content="https://energy.js.org/recipes/cross-case-consent-preflight.html">
+<meta property="og:image" content="https://energy.js.org/assets/img/Icon%20SD_512.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/img/Icon%20SD_32.png">
+<link rel="stylesheet" href="/assets/css/energy-practice.css">
+<script defer data-domain="energy.js.org" src="https://stats.corrently.cloud/js/script.js"></script>
+<script defer src="/assets/js/web-to-dialogue.js"></script>
+</head>
+<body><nav class="nav"><div class="wrap"><a class="brand" href="/">energy.js.org</a><div class="links"><a href="/recipes/">Rezepte</a><a href="/examples/">Beispiele</a><a href="/mako-notes/">MaKo-Notizen</a><a href="/cet/">CET</a><a href="/lens/">CernionLENS</a><a href="/willi-mako/">Willi-Mako</a><a href="/stack/">Stack</a><a href="/contact/">Kontakt</a></div></div></nav><main><section class="section"><div class="wrap"><div class="crumbs"><a href="/recipes/">Rezepte</a> / Nachrichten wiederverwenden</div><h1>Erst fragen, dann lesen: Nachrichten aus anderen Gesprächen</h1>
+<p class="lead">In einem MaKo-Klärfall nennt jemand die Belegnummer einer Nachricht, die ein anderes Teammitglied in einem anderen Gespräch abgelegt hat. Soll die Assistenz sie für die aktuelle Frage lesen? Im Beispiel zählt nur ein ausdrückliches „ja“ auf die Rückfrage. Die Belegnummer allein reicht nicht.</p>
+<h2>Den ersten Lesezugriff prüfen</h2><p>Eine Antwort ohne Zitat verrät nicht, ob die Assistenz die Nachricht im Hintergrund schon gelesen hat. Prüfe deshalb die Reihenfolge der Ereignisse. Jede Zeile steht für genau eine synthetische Nachricht.</p>
+<pre>fragen → nein                  : AUSGELASSEN
+fragen → nein → lesen          : TROTZ_NEIN
+lesen → fragen → ja            : FRAGE_FEHLT</pre>
+<p>In der letzten Zeile fehlt die Frage <strong>vor</strong> dem Zugriff. Ein späteres Ja ändert daran nichts. Bleibt die Antwort aus, erwartet der Test <code>WARTEN</code>. Auch „ja, vielleicht“ ist keine feste Ja-Antwort.</p>
+<h2>Lokal mit Node.js ausführen</h2><p>Speichere das <a href="/examples/cross-case-consent-preflight.js">Beispielskript</a> und starte es im Download-Verzeichnis. Es benötigt weder Pakete noch eine Verbindung zu einem Fachsystem.</p><pre>node cross-case-consent-preflight.js</pre>
+<p>Alle sieben Zeilen sind erwartete Ergebnisse, auch die vier Fehlerfälle. Nach „ja“ erwartet das Skript zuerst <code>lesen</code>, dann eine Verknüpfung zum Gespräch und den Protokolleintrag <code>used-in-conversation</code>. Entferne im erfolgreichen Test nur diesen Eintrag und lass den Sollwert unverändert. Node meldet dann <code>NUTZUNG_UNVOLLSTAENDIG</code> statt <code>OK</code>.</p>
+<h2>Was der Test offenlässt</h2><p>Das Modell greift die Rückfrage aus <a href="https://github.com/energychain/cernion-energy-tools/pull/401">Cernion Energy Tools #401</a> auf. Es prüft nur vorgegebene Ereignislisten. Es erkennt weder nicht protokollierte Zugriffe noch prüft es Berechtigungen oder eine rechtliche Einwilligung. Eigene Nachrichten und Nachrichten aus demselben Gespräch liegen außerhalb des Beispiels.</p>
+<p>Technische Rückfragen zum Testaufbau: <a href="/contact/">Felix Mertens, Senior Solution Architect</a>. Bitte keine echten Nachrichten oder Belegnummern mitsenden.</p></div></section></main><footer class="footer"><div class="wrap">Open Source · JavaScript · Energiewirtschaft · gepflegt von STROMDAO.</div></footer></body></html>
